@@ -178,10 +178,6 @@ function conversor() {
                 resultado = valor
                 rl.question("Escolha a sua escala termométrica inicial: ", (escalainicial) => {
 
-                    if (escalainicial === escalaalvo) {
-                        return mostrarErro("A escala alvo não deve ser igual a escala incial!")
-                    }
-
                     if (!["1","2","3","4","5","6","7","8"].includes(escalainicial)) {
                         return mostrarErro("Escala inválida!")
                     }
@@ -190,11 +186,17 @@ function conversor() {
 
                     rl.question("Escolha a sua escala termométrica alvo: ", (escalaalvo) => {
 
+                        if (escalainicial === escalaalvo) {
+                        return mostrarErro("A escala alvo não deve ser igual a escala incial!");
+                    }
+
                         if (!["1","2","3","4","5","6","7","8"].includes(escalainicial)) {
-                        return mostrarErro("Escala inválida!")
+                        return mostrarErro("Escala inválida!");
                     }
 
                     mostrarEscala(escalaalvo);
+
+                    const interacao = `${escalainicial}-${escalaalvo}`;
 
                     switch (interacao) {
 
