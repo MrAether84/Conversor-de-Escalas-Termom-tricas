@@ -1,0 +1,151 @@
+const readline = require("readline");
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+// Comando para limpar o terminal
+const limparTela = "\x1b[2J\x1b[3J\x1b[H";
+
+// Armazena o resultado
+let resultado = 0;
+
+
+// Catálogo de Escalas
+
+const escalas = {
+    "1": {
+        nome: "Celsius",
+        simbolo: "°C",
+        descricao: "Proposta por Anders Celsius em 1742, é a escala utilizada no cotidiano na maior parte do mundo, incluindo o Brasil.",
+        fusao: 0,
+        ebulicao: 100,
+        zeroAbsoluto: -273.15
+    },
+
+    "2": {
+        nome: "Fahrenheit",
+        simbolo: "°F",
+        descricao: "Proposta por Daniel Gabriel Fahrenheit em 1724, é utilizada principalmente nos Estados Unidos em medições climáticas e cotidianas.",
+        fusao: 32,
+        ebulicao: 212,
+        zeroAbsoluto: -459.67
+    },
+
+    "3": {
+        nome: "Kelvin",
+        simbolo: "K",
+        descricao: "Proposta por William Thomson, Lord Kelvin, em 1848, é a escala absoluta adotada pelo Sistema Internacional de Unidades e amplamente utilizada na ciência.",
+        fusao: 273.15,
+        ebulicao: 373.15,
+        zeroAbsoluto: 0
+    },
+
+    "4": {
+        nome: "Rankine",
+        simbolo: "°Ra",
+        descricao: "Proposta por William Rankine em 1859, é uma escala absoluta com intervalos equivalentes aos de Fahrenheit, utilizada em determinados setores da engenharia.",
+        fusao: 491.67,
+        ebulicao: 671.67,
+        zeroAbsoluto: 0
+    },
+
+    "5": {
+        nome: "Réaumur",
+        simbolo: "°Ré",
+        descricao: "Proposta por René Antoine Ferchault de Réaumur em 1730, foi popular na Europa e possui uso residual na produção tradicional de queijos.",
+        fusao: 0,
+        ebulicao: 80,
+        zeroAbsoluto: -218.52
+    },
+
+    "6": {
+        nome: "Newton",
+        simbolo: "°N",
+        descricao: "Proposta por Isaac Newton em 1701, foi uma das primeiras escalas termométricas e atualmente possui importância principalmente histórica.",
+        fusao: 0,
+        ebulicao: 33,
+        zeroAbsoluto: -90.1395
+    },
+
+    "7": {
+        nome: "Rømer",
+        simbolo: "°Rø",
+        descricao: "Proposta pelo astrônomo dinamarquês Ole Rømer em 1701, foi uma das primeiras escalas calibradas e influenciou o desenvolvimento da escala Fahrenheit.",
+        fusao: 7.5,
+        ebulicao: 60,
+        zeroAbsoluto: -135.90375
+    },
+
+    "8": {
+        nome: "Delisle",
+        simbolo: "°De",
+        descricao: "Proposta por Joseph-Nicolas Delisle em 1732, foi utilizada historicamente na Rússia e apresenta uma escala invertida, cujos valores diminuem conforme a temperatura aumenta.",
+        fusao: 150,
+        ebulicao: 0,
+        zeroAbsoluto: 559.725
+    }
+};
+
+// Interface visual
+function interfaceConversor() {
+
+    process.stdout.write(limparTela);
+
+    console.log(`
+╔════════════════════════════════╗
+║     CONVERSOR TERMOMÉTRICO     ║
+╠════════════════════════════════╣
+║${String(resultado).padStart(32)}║
+╠════════════════════════════════╣
+║ 1. Celsius                     ║
+║ 2. Fahrenheit                  ║
+║ 3. Kelvin                      ║ 
+║ 4. Rankine                     ║
+║ 5. Réaumur                     ║
+║ 6. Newton                      ║
+║ 7. Rømer                       ║
+║ 8. Delisle                     ║
+╠════════════════════════════════╣
+║         OUTRAS OPÇÕES          ║
+╠════════════════════════════════╣
+║ 0. Encerrar programa           ║
+║ 9. Listar Escalas              ║
+║ y. Confirmar                   ║
+║ n. Negar                       ║
+╚════════════════════════════════╝
+`);
+
+}
+
+// Exibe mensagens de erro
+function mostrarErro(mensagem) {
+
+    console.log(mensagem);
+
+    rl.question("Pressione ENTER para continuar...", () => {
+        conversor();
+    });
+}
+
+function conversor() {
+
+    interfaceConversor();
+
+    rl.question("Deseja iniciar uma operação? (y/n)\n", (resposta) => {
+
+        if (resposta === "n") {
+            rl.close();
+            return;
+        }
+
+        if (resposta === "y") {
+            interfaceConversor();
+            
+        }
+
+    });
+}
+
+conversor();
