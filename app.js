@@ -172,6 +172,7 @@ function conversor() {
 
         if (resposta === "n") {
             rl.question("Deseja fazer uma interação diferente? (y/n)", (resposta) => {
+
                 if (resposta !== "y" && resposta !== "n") {
                     return mostrarErro("Opção inválida!");
                 }
@@ -201,6 +202,7 @@ function conversor() {
 
                         if (interacao === "+") {
                             rl.question("Escolha a escala a ser consultada? ", (escalaEscolhida) => {
+
                                 if (!["1","2","3","4","5","6","7","8"].includes(escalaEscolhida)) {
                                     return mostrarErro("Escala inválida!");
                                 }
@@ -229,12 +231,25 @@ function conversor() {
                     return mostrarErro("Temperatura inválida!");
                 }
 
-                resultado = valor = Number(valor);
+                valor = Number(valor); // preservação do resultado em caso de erro, agora o resultado é definido nos cases.
 
                 rl.question("Escolha a sua escala termométrica inicial: ", (escalainicial) => {
 
                     if (!["1","2","3","4","5","6","7","8"].includes(escalainicial)) {
                         return mostrarErro("Escala inválida!");
+                    }
+
+                    // Validação do zero absoluto (onde ficaria a barreira numérica para a escala e se o valor do rl.question ultrapassa essa barreira)
+
+                    const escala = escalas[escalainicial];
+
+                    const invertida = escala.fusao > escala.ebulicao;
+
+                    if (
+                        (!invertida && valor < escala.zeroAbsoluto) ||
+                        (invertida && valor > escala.zeroAbsoluto)
+                    ) {
+                        return mostrarErro("Temperatura abaixo do zero absoluto! Fisicamente impossível!");
                     }
 
                     mostrarEscala(escalainicial);
