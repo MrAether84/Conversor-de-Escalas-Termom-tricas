@@ -148,6 +148,8 @@ function mostrarErro(mensagem) {
     });
 }
 
+// Lógica
+
 function conversor() {
 
     interfaceConversor();
@@ -167,19 +169,91 @@ function conversor() {
             interfaceConversor();
 
             rl.question("Digite um valor para sua escala inicial a ser escolhida: ", (valor) => {
-                valor = Number(valor);
-                if (valor.trim() === " " || !Number.isFinite(temperatura)) {
-                    return mostrarErro("Temperatura Inválida!");
+                if (valor.trim() === "" || !Number.isFinite(Number(valor))) {
+                    return mostrarErro("Temperatura inválida!");
                 }
+
+                // Iguala a let resultado a let valor
+
+                resultado = valor
                 rl.question("Escolha a sua escala termométrica inicial: ", (escalainicial) => {
+
+                    if (escalainicial === escalaalvo) {
+                        return mostrarErro("A escala alvo não deve ser igual a escala incial!")
+                    }
 
                     if (!["1","2","3","4","5","6","7","8"].includes(escalainicial)) {
                         return mostrarErro("Escala inválida!")
                     }
 
                     mostrarEscala(escalainicial);
+
                     rl.question("Escolha a sua escala termométrica alvo: ", (escalaalvo) => {
 
+                        if (!["1","2","3","4","5","6","7","8"].includes(escalainicial)) {
+                        return mostrarErro("Escala inválida!")
+                    }
+
+                    mostrarEscala(escalaalvo);
+
+                    switch (interacao) {
+
+                        case "1-2": 
+                            resultado = valor * 1.8 + 32
+                            interfaceConversor();
+
+                        case "1-3":
+                            resultado = valor + 273.15;
+                            interfaceConversor();
+
+                        case "1-4":
+                            resultado = valor * 1.8 + 491.67;
+                            interfaceConversor();
+
+                        case "1-5":
+                            resultado = valor * 0.8;
+                            interfaceConversor();
+                        
+                        case "1-6":
+                            resultado = valor * 0.33;
+                            interfaceConversor();
+
+                        case "1-7":
+                            resultado = valor * 0.525 + 7.5;
+                            interfaceConversor();
+                        
+                        case "1-8":
+                            resultado = (100 - valor) * 1.5;
+                            interfaceConversor();
+
+                        case "2-1":
+                            resultado = (valor - 32) / 1.8;
+                            interfaceConversor();
+                        
+                        case "2-3":
+                            resultado = (valor - 32) / 1.8 + 273.15;
+                            interfaceConversor();
+                        
+                        case "2-4":
+                            resultado = valor + 459.67;
+                            interfaceConversor();
+
+                        case "2-5":
+                            resultado = ((valor - 32) / 1.8) * 0.8;
+                            interfaceConversor();
+
+                        case "2-6":
+                            resultado = ((valor - 32) / 1.8) * 0.33;
+                            interfaceConversor();
+                        
+                        case "2-7":
+                            resultado = ((valor - 32) / 1.8) * 0.525 + 7.5;
+                            interfaceConversor();
+
+                        case "2-8":
+                            resultado = (212 - valor) / 1.2;
+                            interfaceConversor();
+                    }
 
                     });
                 });
