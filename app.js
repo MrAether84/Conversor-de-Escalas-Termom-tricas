@@ -107,6 +107,14 @@ function mostrarEscala(escolha) {
 
 }
 
+// Listar todas as escalas
+
+function listarEscalas() {
+    for(const escolha in escalas) {
+        mostrarEscala(escolha);
+    }
+}
+
 // Interface visual
 
 function interfaceConversor() {
@@ -132,6 +140,7 @@ function interfaceConversor() {
 ╠════════════════════════════════╣
 ║ 0. Encerrar programa           ║
 ║ 9. Listar Escalas              ║
+║ +. Ver Descrição de Escala     ║
 ║ y. Confirmar                   ║
 ║ n. Negar                       ║
 ╚════════════════════════════════╝
@@ -163,8 +172,46 @@ function conversor() {
         }
 
         if (resposta === "n") {
-            rl.close();
-            return;
+            rl.question("Deseja fazer uma interação diferente? (y/n)", (resposta) => {
+                if (resposta !== "y" && resposta !== "n") {
+                    return mostrarErro("Opção inválida!");
+                }
+
+                if (resposta === "n") {
+                    rl.close();
+                    return;
+                }
+
+                if (resposta === "y") {
+                    rl.question("Selecione uma opção -> 9 ou +: ", (interacao) => {
+                        if (interacao === "9") {
+
+                            listarEscalas();
+
+                            rl.question("Pressione ENTER para continuar...", () => {
+                                conversor();
+                                return;
+                            })
+
+                        }
+
+                        if (interacao === "+") {
+                            rl.question("Escolha a escala a ser consultada? ", (escalaEscolhida) => {
+                                if (!["1","2","3","4","5","6","7","8"].includes(escalaEscolhida)) {
+                                    return mostrarErro("Escala inválida!");
+                                }
+
+                                mostrarEscala(escalaEscolhida);
+
+                                rl.question("Pressione ENTER para continuar...", () => {
+                                    conversor();
+                                })
+
+                            })
+                        }
+                    })
+                }
+            })
         }
 
         if (resposta === "y") {
@@ -455,7 +502,7 @@ function conversor() {
                         }
 
                         rl.question("Pressione ENTER para visualizar o resultado...", () => {
-                            interfaceConversor();
+                            conversor();
                         });
 
                     });
