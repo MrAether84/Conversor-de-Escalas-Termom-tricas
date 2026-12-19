@@ -88,6 +88,25 @@ const escalas = {
     }
 };
 
+// Função para mostrar as informações das escalas
+
+function mostrarEscala(escolha) {
+
+    const escala = escalas[escolha];
+
+    console.log("═".repeat(60));
+
+    console.log(`Nome: ${escala.nome}`);
+    console.log(`Símbolo: ${escala.simbolo}`);
+    console.log(`Descrição: ${escala.descricao}`);
+    console.log(`Ponto de fusão: ${escala.fusao} ${escala.simbolo}`);
+    console.log(`Ponto de ebulição: ${escala.ebulicao} ${escala.simbolo}`);
+    console.log(`Zero absoluto: ${escala.zeroAbsoluto} ${escala.simbolo}`);
+
+    console.log("═".repeat(60));
+
+}
+
 // Interface visual
 function interfaceConversor() {
 
@@ -135,6 +154,10 @@ function conversor() {
 
     rl.question("Deseja iniciar uma operação? (y/n)\n", (resposta) => {
 
+        if (resposta !== "y" && resposta !== "n") {
+            return mostrarErro("Opção inválida!");
+        }
+
         if (resposta === "n") {
             rl.close();
             return;
@@ -142,7 +165,26 @@ function conversor() {
 
         if (resposta === "y") {
             interfaceConversor();
-            
+
+            rl.question("Digite um valor para sua escala inicial a ser escolhida: ", (valor) => {
+                valor = Number(valor);
+                if (valor.trim() === " " || !Number.isFinite(temperatura)) {
+                    return mostrarErro("Temperatura Inválida!");
+                }
+                rl.question("Escolha a sua escala termométrica inicial: ", (escalainicial) => {
+
+                    if (!["1","2","3","4","5","6","7","8"].includes(escalainicial)) {
+                        return mostrarErro("Escala inválida!")
+                    }
+
+                    mostrarEscala(escalainicial);
+                    rl.question("Escolha a sua escala termométrica alvo: ", (escalaalvo) => {
+
+
+                    });
+                });
+            });
+
         }
 
     });
