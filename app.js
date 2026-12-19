@@ -138,7 +138,6 @@ function interfaceConversor() {
 ╠════════════════════════════════╣
 ║         OUTRAS OPÇÕES          ║
 ╠════════════════════════════════╣
-║ 0. Encerrar programa           ║
 ║ 9. Listar Escalas              ║
 ║ +. Ver Descrição de Escala     ║
 ║ y. Confirmar                   ║
@@ -184,6 +183,11 @@ function conversor() {
 
                 if (resposta === "y") {
                     rl.question("Selecione uma opção -> 9 ou +: ", (interacao) => {
+
+                        if (!["9","+"].includes(interacao)) {
+                            return mostrarErro("Interação inválida!");
+                        }
+
                         if (interacao === "9") {
 
                             listarEscalas();
@@ -218,6 +222,8 @@ function conversor() {
             interfaceConversor();
 
             rl.question("Digite um valor para sua escala inicial a ser escolhida: ", (valor) => {
+
+                valor = valor.replace(",", ".");
 
                 if (valor.trim() === "" || !Number.isFinite(Number(valor))) {
                     return mostrarErro("Temperatura inválida!");
