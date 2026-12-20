@@ -158,6 +158,20 @@ function mostrarErro(mensagem) {
     });
 }
 
+// Sistema de conversão universal (Teorema de Tales)
+
+function converterTemperatura(valor, escalainicial, escalaalvo) {
+
+    const inicial = escalas[escalainicial];
+    const alvo = escalas[escalaalvo];
+
+    const proporcao = (valor - inicial.fusao) /
+        (inicial.ebulicao - inicial.fusao);
+
+    return alvo.fusao + proporcao *
+        (alvo.ebulicao - alvo.fusao);
+}
+
 // Lógica
 
 function conversor() {
@@ -172,7 +186,6 @@ function conversor() {
 
         if (resposta === "n") {
             rl.question("Deseja fazer uma interação diferente? (y/n)", (resposta) => {
-
                 if (resposta !== "y" && resposta !== "n") {
                     return mostrarErro("Opção inválida!");
                 }
@@ -202,7 +215,6 @@ function conversor() {
 
                         if (interacao === "+") {
                             rl.question("Escolha a escala a ser consultada? ", (escalaEscolhida) => {
-
                                 if (!["1","2","3","4","5","6","7","8"].includes(escalaEscolhida)) {
                                     return mostrarErro("Escala inválida!");
                                 }
@@ -231,7 +243,7 @@ function conversor() {
                     return mostrarErro("Temperatura inválida!");
                 }
 
-                valor = Number(valor); // preservação do resultado em caso de erro, agora o resultado é definido nos cases.
+                valor = Number(valor); // preservação do resultado em caso de erro, agora o resultado é definido pela função de conversão.
 
                 rl.question("Escolha a sua escala termométrica inicial: ", (escalainicial) => {
 
@@ -242,7 +254,6 @@ function conversor() {
                     // Validação do zero absoluto (onde ficaria a barreira numérica para a escala e se o valor do rl.question ultrapassa essa barreira)
 
                     const escala = escalas[escalainicial];
-
                     const invertida = escala.fusao > escala.ebulicao;
 
                     if (
@@ -266,261 +277,7 @@ function conversor() {
 
                         mostrarEscala(escalaalvo);
 
-                        const conversao = `${escalainicial}-${escalaalvo}`;
-
-                        switch (conversao) {
-
-                            // Celsius
-
-                            case "1-2":
-                                resultado = valor * 1.8 + 32;
-                                break;
-
-                            case "1-3":
-                                resultado = valor + 273.15;
-                                break;
-
-                            case "1-4":
-                                resultado = valor * 1.8 + 491.67;
-                                break;
-
-                            case "1-5":
-                                resultado = valor * 0.8;
-                                break;
-
-                            case "1-6":
-                                resultado = valor * 0.33;
-                                break;
-
-                            case "1-7":
-                                resultado = valor * 0.525 + 7.5;
-                                break;
-
-                            case "1-8":
-                                resultado = (100 - valor) * 1.5;
-                                break;
-
-
-                            // Fahrenheit
-
-                            case "2-1":
-                                resultado = (valor - 32) / 1.8;
-                                break;
-
-                            case "2-3":
-                                resultado = (valor - 32) / 1.8 + 273.15;
-                                break;
-
-                            case "2-4":
-                                resultado = valor + 459.67;
-                                break;
-
-                            case "2-5":
-                                resultado = ((valor - 32) / 1.8) * 0.8;
-                                break;
-
-                            case "2-6":
-                                resultado = ((valor - 32) / 1.8) * 0.33;
-                                break;
-
-                            case "2-7":
-                                resultado = ((valor - 32) / 1.8) * 0.525 + 7.5;
-                                break;
-
-                            case "2-8":
-                                resultado = (212 - valor) / 1.2;
-                                break;
-
-
-                            // Kelvin
-
-                            case "3-1":
-                                resultado = valor - 273.15;
-                                break;
-
-                            case "3-2":
-                                resultado = valor * 1.8 - 459.67;
-                                break;
-
-                            case "3-4":
-                                resultado = valor * 1.8;
-                                break;
-
-                            case "3-5":
-                                resultado = (valor - 273.15) * 0.8;
-                                break;
-
-                            case "3-6":
-                                resultado = (valor - 273.15) * 0.33;
-                                break;
-
-                            case "3-7":
-                                resultado = (valor - 273.15) * 0.525 + 7.5;
-                                break;
-
-                            case "3-8":
-                                resultado = (373.15 - valor) * 1.5;
-                                break;
-
-
-                            // Rankine
-
-                            case "4-1":
-                                resultado = (valor - 491.67) / 1.8;
-                                break;
-
-                            case "4-2":
-                                resultado = valor - 459.67;
-                                break;
-
-                            case "4-3":
-                                resultado = valor / 1.8;
-                                break;
-
-                            case "4-5":
-                                resultado = ((valor - 491.67) / 1.8) * 0.8;
-                                break;
-
-                            case "4-6":
-                                resultado = ((valor - 491.67) / 1.8) * 0.33;
-                                break;
-
-                            case "4-7":
-                                resultado = ((valor - 491.67) / 1.8) * 0.525 + 7.5;
-                                break;
-
-                            case "4-8":
-                                resultado = (671.67 - valor) / 1.2;
-                                break;
-
-
-                            // Réaumur
-
-                            case "5-1":
-                                resultado = valor * 1.25;
-                                break;
-
-                            case "5-2":
-                                resultado = valor * 2.25 + 32;
-                                break;
-
-                            case "5-3":
-                                resultado = valor * 1.25 + 273.15;
-                                break;
-
-                            case "5-4":
-                                resultado = valor * 2.25 + 491.67;
-                                break;
-
-                            case "5-6":
-                                resultado = valor * 0.4125;
-                                break;
-
-                            case "5-7":
-                                resultado = valor * 0.65625 + 7.5;
-                                break;
-
-                            case "5-8":
-                                resultado = 150 - valor * 1.875;
-                                break;
-
-
-                            // Newton
-
-                            case "6-1":
-                                resultado = valor / 0.33;
-                                break;
-
-                            case "6-2":
-                                resultado = (valor / 0.33) * 1.8 + 32;
-                                break;
-
-                            case "6-3":
-                                resultado = valor / 0.33 + 273.15;
-                                break;
-
-                            case "6-4":
-                                resultado = (valor / 0.33) * 1.8 + 491.67;
-                                break;
-
-                            case "6-5":
-                                resultado = (valor / 0.33) * 0.8;
-                                break;
-
-                            case "6-7":
-                                resultado = (valor / 0.33) * 0.525 + 7.5;
-                                break;
-
-                            case "6-8":
-                                resultado = (100 - valor / 0.33) * 1.5;
-                                break;
-
-
-                            // Rømer
-
-                            case "7-1":
-                                resultado = (valor - 7.5) / 0.525;
-                                break;
-
-                            case "7-2":
-                                resultado = ((valor - 7.5) / 0.525) * 1.8 + 32;
-                                break;
-
-                            case "7-3":
-                                resultado = (valor - 7.5) / 0.525 + 273.15;
-                                break;
-
-                            case "7-4":
-                                resultado = ((valor - 7.5) / 0.525) * 1.8 + 491.67;
-                                break;
-
-                            case "7-5":
-                                resultado = ((valor - 7.5) / 0.525) * 0.8;
-                                break;
-
-                            case "7-6":
-                                resultado = ((valor - 7.5) / 0.525) * 0.33;
-                                break;
-
-                            case "7-8":
-                                resultado = (60 - valor) / 0.35;
-                                break;
-
-
-                            // Delisle
-
-                            case "8-1":
-                                resultado = 100 - valor / 1.5;
-                                break;
-
-                            case "8-2":
-                                resultado = 212 - valor * 1.2;
-                                break;
-
-                            case "8-3":
-                                resultado = 373.15 - valor / 1.5;
-                                break;
-
-                            case "8-4":
-                                resultado = 671.67 - valor * 1.2;
-                                break;
-
-                            case "8-5":
-                                resultado = 80 - (valor / 1.5) * 0.8;
-                                break;
-
-                            case "8-6":
-                                resultado = 33 - valor * 0.22;
-                                break;
-
-                            case "8-7":
-                                resultado = 60 - valor * 0.35;
-                                break;
-
-
-                            default:
-                                return mostrarErro("Interação inválida!");
-                        }
+                        resultado = converterTemperatura(valor, escalainicial, escalaalvo);
 
                         rl.question("Pressione ENTER para visualizar o resultado...", () => {
                             conversor();
